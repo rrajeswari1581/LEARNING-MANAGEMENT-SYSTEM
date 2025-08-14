@@ -25,20 +25,14 @@ app.use('/api/admin', require('./routes/admin'));
 
 // MongoDB connection
 const PORT = process.env.PORT || 5000;
-let MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/lms';
-
-// Add connection parameters for MongoDB Atlas
-if (MONGO_URI.includes('mongodb+srv://')) {
-  const separator = MONGO_URI.includes('?') ? '&' : '?';
-  MONGO_URI += `${separator}retryWrites=true&w=majority`;
-}
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/lms';
 
 mongoose.connect(MONGO_URI)
   .then(() => {
-    console.log('MongoDB connected successfully');
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    console.log('✅ MongoDB connected successfully');
+    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
   })
   .catch((err) => {
-    console.error('MongoDB connection error:', err);
-    console.log('Please check your MongoDB connection string and network connection');
-  }); 
+    console.error('❌ MongoDB connection error:', err.message);
+    console.log('💡 Please check your MongoDB connection string and network connection');
+  });
